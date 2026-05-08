@@ -1,0 +1,371 @@
+/*
+ * General page styling.
+ * Adds dark gradient background and centers the application.
+ */
+body {
+    margin: 0; /* Removes default browser margin */
+    min-height: 100vh; /* Makes body take full screen height */
+    font-family: Arial, sans-serif; /* Sets clean font */
+    background: linear-gradient(135deg, #171a35, #0b3760); /* Dark blue gradient background */
+    color: white; /* Default text color */
+    display: flex; /* Uses flexbox for centering */
+    justify-content: center; /* Centers content horizontally */
+    align-items: center; /* Centers content vertically */
+}
+
+/*
+ * Container for the entire todo application.
+ * Centers content, sets a max width, and adds padding for better layout.
+ */
+.container {
+    max-width: 620px; /* Maximum width of the container */
+    width: 90%; /* Makes container responsive */
+    padding: 38px; /* Add padding inside the container */
+    background-color: rgba(255, 255, 255, 0.07); /* Transparent card background */
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Soft border around card */
+    border-radius: 22px; /* Rounded corners */
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); /* Soft shadow */
+}
+
+/*
+ * Styling for the main heading.
+ * Makes the title centered and colored.
+ */
+h1 {
+    text-align: center; /* Centers the title */
+    font-size: 42px; /* Bigger title size */
+    color: #8d7cff; /* Purple title color */
+    margin-bottom: 30px; /* Space under the title */
+}
+
+/*
+ * Styles for individual todo items.
+ * Uses flexbox to align content properly and applies styling.
+ */
+.todo-item {
+    display: flex; /* Use flexbox for layout */
+    justify-content: space-between; /* Space content evenly */
+    align-items: center; /* Center items vertically */
+    background-color: rgba(255, 255, 255, 0.06); /* Dark transparent item background */
+    border: 1px solid rgba(255, 255, 255, 0.12); /* Light border for separation */
+    padding: 16px 18px; /* Internal spacing */
+    margin: 12px 0; /* Spacing between items */
+    border-radius: 11px; /* Rounded corners */
+    transition: opacity 0.3s ease; /* Smooth transition for opacity */
+}
+
+/*
+ * Style applied when a todo item is in the process of being deleted.
+ * Adds a visual effect to indicate deletion.
+ */
+.todo-item.deleting {
+    opacity: 0.5; /* Reduce opacity for visual feedback */
+}
+
+/*
+ * Container for todo action buttons (Complete, Delete).
+ * Aligns buttons horizontally and adds spacing.
+ */
+.todo-actions {
+    display: flex; /* Use flexbox for buttons */
+    gap: 8px; /* Space between buttons */
+}
+
+/*
+ * Styling for the todo text.
+ * Makes task text easy to read.
+ */
+.todo-text {
+    color: #f1f1f1; /* Light text color */
+    font-size: 16px; /* Task text size */
+}
+
+/*
+ * Styling for the input form where users add new todos.
+ * Uses flexbox to align input field and button.
+ */
+.todo-form {
+    display: flex; /* Use flexbox for layout */
+    gap: 14px; /* Space between input and button */
+    margin-bottom: 28px; /* Space below form */
+    align-items: center; /* Center input and button vertically */
+}
+
+/*
+ * Styles for the input field inside the form.
+ * Ensures proper sizing and readability.
+ */
+.todo-form input {
+    flex: 1; /* Input takes available space */
+    padding: 16px 18px; /* Internal spacing */
+    border: 2px solid #6b7cff; /* Blue border */
+    border-radius: 10px; /* Rounded corners */
+    font-size: 16px; /* Input text size */
+    background-color: rgba(255, 255, 255, 0.07); /* Dark transparent background */
+    color: white; /* Input text color */
+    outline: none; /* Removes default outline */
+}
+
+/*
+ * Placeholder styling for the input field.
+ * Makes placeholder text softer.
+ */
+.todo-form input::placeholder {
+    color: #a8a8b8; /* Light gray placeholder color */
+}
+
+/*
+ * Styles for the submit button inside the form.
+ * Provides a clear call-to-action for adding todos.
+ */
+.todo-form button {
+    padding: 16px 26px; /* Internal button spacing */
+    color: white; /* Button text color */
+    border: none; /* Removes border */
+    border-radius: 10px; /* Rounded corners */
+    cursor: pointer; /* Shows pointer on hover */
+    background: linear-gradient(135deg, #6d7df2, #8e4fc1); /* Blue purple gradient */
+    font-weight: bold; /* Makes text bold */
+    transition: opacity 0.3s ease-in-out; /* Smooth hover transition */
+}
+
+/* Hover effect for the submit button */
+.todo-form button:hover {
+    opacity: 0.85; /* Makes button slightly transparent on hover */
+}
+
+/*
+ * General button styling to ensure consistency.
+ */
+.btn {
+    padding: 8px 12px; /* Internal button spacing */
+    border: none; /* Removes default border */
+    border-radius: 8px; /* Rounded corners */
+    cursor: pointer; /* Shows pointer on hover */
+}
+
+/*
+ * Purple button for toggling completion status (Complete/Undo).
+ */
+.btn-toggle {
+    background-color: #6d7df2; /* Purple blue background */
+    color: rgb(255, 255, 255); /* White text color */
+}
+
+/*
+ * Red button for deleting a todo item.
+ */
+.btn-delete {
+    background-color: rgba(255, 75, 75, 0.25); /* Transparent red background */
+    color: #ff5d5d; /* Red text color */
+    border: 1px solid rgba(255, 75, 75, 0.4); /* Red border */
+}
+
+/*
+ * Style for completed todo items.
+ * Changes background color for visual distinction.
+ */
+.todo-item.completed {
+    background-color: rgba(255, 255, 255, 0.04); /* Darker completed background */
+}
+
+/*
+ * Applies a strikethrough effect to completed tasks.
+ */
+.completed .todo-text {
+    text-decoration: line-through; /* Adds line through completed task */
+    color: #888; /* Makes completed text gray */
+}
+
+/*
+ * Base styling for messages (loading, errors).
+ */
+.message {
+    padding: 10px; /* Internal spacing */
+    margin: 10px 0; /* Space around message */
+    border-radius: 5px; /* Rounded corners */
+    display: none; /* Hidden by default */
+}
+
+/*
+ * Loading message styling.
+ * Uses blue to indicate processing state.
+ */
+.message.loading {
+    background-color: rgba(107, 124, 255, 0.15); /* Soft blue background */
+    color: #9aa6ff; /* Blue text color */
+    display: none; /* Hidden by default */
+}
+
+/*
+ * Error message styling.
+ * Uses red to indicate an error state.
+ */
+.error {
+    background-color: rgba(255, 75, 75, 0.15); /* Soft red background */
+    color: #ff7777; /* Red text color */
+    display: none; /* Hidden by default */
+}
+
+/*
+ * Disabled state for the submit button.
+ * Changes appearance to indicate non-interactivity.
+ */
+#submitButton:disabled {
+    background-color: #cccccc; /* Gray background */
+    cursor: not-allowed; /* Shows disabled cursor */
+    opacity: 0.7; /* Makes button faded */
+}
+
+/*
+ * Loading state for the submit button.
+ * Changes appearance and adds a spinner animation.
+ */
+#submitButton.loading {
+    background-color: #6d7df2 !important; /* Purple loading background */
+    color: transparent; /* Hides button text */
+    position: relative; /* Needed for spinner position */
+}
+
+/*
+ * Spinner animation for the loading button.
+ * Creates a rotating effect.
+ */
+#submitButton.loading::after {
+    content: ""; /* Creates empty spinner element */
+    position: absolute; /* Positions spinner inside button */
+    width: 20px; /* Spinner width */
+    height: 20px; /* Spinner height */
+    top: 50%; /* Centers spinner vertically */
+    left: 50%; /* Centers spinner horizontally */
+    transform: translate(-50%, -50%); /* Corrects exact center position */
+    border: 3px solid white; /* Spinner border */
+    border-radius: 50%; /* Makes spinner circular */
+    border-top-color: transparent; /* Creates spinner gap */
+    animation: spinner 0.6s linear infinite; /* Starts spinner animation */
+}
+
+/*
+ * Keyframes for the spinning animation.
+ */
+@keyframes spinner {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg); /* Rotates spinner */
+    }
+}
+
+/*
+ * Styling for the controls section (filters, clear completed button).
+ */
+.todo-controls {
+    display: flex; /* Uses flexbox */
+    flex-direction: column; /* Puts count and filters vertically */
+    justify-content: center; /* Centers content */
+    align-items: center; /* Centers items horizontally */
+    gap: 18px; /* Space between controls */
+    margin: 20px 0 25px; /* Space around controls */
+    padding: 0; /* Removes extra padding */
+    background-color: transparent; /* Removes white background */
+    border-radius: 10px; /* Rounded corners */
+}
+
+/*
+ * Styling for the todo counter.
+ * Shows how many tasks are left.
+ */
+#todoCount {
+    color: #c7c9d6; /* Light gray counter color */
+    font-size: 15px; /* Counter text size */
+}
+
+/*
+ * Styles for filter buttons (All, Active, Completed).
+ */
+.filter {
+    display: flex; /* Uses flexbox */
+    gap: 12px; /* Space between filter buttons */
+}
+
+/*
+ * Regular filter button styling.
+ */
+.filter-btn {
+    padding: 10px 22px; /* Internal spacing */
+    border: 1px solid rgba(255, 255, 255, 0.18); /* Soft border */
+    background-color: rgba(255, 255, 255, 0.08); /* Dark transparent background */
+    color: #d8d8e8; /* Light button text */
+    border-radius: 9px; /* Rounded corners */
+    cursor: pointer; /* Shows pointer on hover */
+}
+
+/*
+ * Active filter button styling.
+ * Highlights the selected filter.
+ */
+.filter-btn.active {
+    background: linear-gradient(135deg, #6d7df2, #8e4fc1); /* Active gradient */
+    color: white; /* White text */
+    border-color: transparent; /* Removes border color */
+}
+
+/*
+ * Styles for the clear completed button.
+ */
+.clear-btn {
+    padding: 10px 22px; /* Internal spacing */
+    border: 1px solid rgba(255, 255, 255, 0.18); /* Soft border */
+    background-color: rgba(255, 255, 255, 0.08); /* Dark transparent background */
+    border-radius: 9px; /* Rounded corners */
+    cursor: pointer; /* Shows pointer on hover */
+    color: #ff7777; /* Red text color */
+}
+
+/*
+ * Hover effect for the clear completed button.
+ */
+.clear-btn:hover {
+    background-color: rgba(255, 75, 75, 0.15); /* Soft red hover background */
+}
+
+/*
+ * Mobile responsive styling.
+ * Makes the app easier to use on smaller screens.
+ */
+@media (max-width: 600px) {
+    body {
+        align-items: flex-start; /* Moves card closer to top on mobile */
+        padding-top: 120px; /* Adds space from top */
+    }
+
+    .container {
+        width: 90%; /* Keeps container inside screen */
+        padding: 30px 24px; /* Smaller padding on mobile */
+    }
+
+    h1 {
+        font-size: 42px; /* Large mobile title */
+    }
+
+    .todo-form {
+        flex-direction: column; /* Puts input and button under each other */
+    }
+
+    .todo-form input {
+        width: 100%; /* Full width input */
+        font-size: 18px; /* Larger input text */
+    }
+
+    .todo-form button {
+        width: 100%; /* Full width button */
+        font-size: 18px; /* Larger button text */
+    }
+
+    .todo-item {
+        gap: 14px; /* Adds space inside item */
+    }
+
+    .filter {
+        justify-content: center; /* Centers filter buttons */
+        flex-wrap: wrap; /* Allows buttons to wrap */
+    }
+}
